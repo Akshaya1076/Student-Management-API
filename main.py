@@ -37,6 +37,17 @@ students = [
 ]
 
 # GET API
+@app.get("/Student")
+def get_students():
+    return students
+@app.get("/Student/{std_id}")
+def get_student(std_id: int):
+
+    for student in students:
+        if student.std_id == std_id:
+            return student
+
+    return {"message": "Student not found"}
 @app.post("/Student")
 def add_student(student: Student):
 
@@ -46,14 +57,6 @@ def add_student(student: Student):
         "message": "Student added successfully",
         "data": student
     }
-@app.get("/Student/{std_id}")
-def get_student(std_id: int):
-
-    for student in students:
-        if student.std_id == std_id:
-            return student
-
-    return {"message": "Student not found"}
 @app.put("/Student/{std_id}")
 def update_student(std_id: int, student: Student):
 
